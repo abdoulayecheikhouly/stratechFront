@@ -2,7 +2,6 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs';
-import { QuoteCart } from '../../core/services/quote-cart';
 import { SiteInfo } from '../../core/services/site-info';
 import { Logo } from '../../shared/brand/logo';
 import { Icon } from '../../shared/ui/icon';
@@ -29,13 +28,7 @@ import { Icon } from '../../shared/ui/icon';
         <a routerLink="/contact" class="bouton bouton-cuivre">Nous contacter</a>
       </nav>
 
-      <div class="ml-auto flex items-center gap-2 lg:ml-0">
-        <a routerLink="/devis" class="relative grid size-11 place-items-center rounded hover:text-cuivre" [attr.aria-label]="cartLabel()">
-          <app-icon name="panier" class="size-6" />
-          @if (cart.count(); as count) {
-            <span class="absolute top-0 right-0 min-w-5 rounded-full bg-cuivre px-1 text-center text-xs leading-5 font-semibold text-noir" aria-hidden="true">{{ count }}</span>
-          }
-        </a>
+      <div class="ml-auto lg:hidden">
         <button
           type="button"
           class="grid size-11 place-items-center lg:hidden"
@@ -61,16 +54,12 @@ import { Icon } from '../../shared/ui/icon';
 })
 export class SiteHeader {
   private readonly info = inject(SiteInfo);
-  protected readonly cart = inject(QuoteCart);
   protected readonly open = signal(false);
 
   protected readonly links = computed(() =>
     this.info.site().menu.map(({ title, slug, builtIn }) => ({ title, path: SiteInfo.path(slug, builtIn) })),
   );
-  protected readonly cartLabel = computed(() => {
-    const count = this.cart.count();
-    return count ? `Ma demande de devis, ${count} article${count > 1 ? 's' : ''}` : 'Ma demande de devis, vide';
-  });
+
 
   constructor() {
     inject(Router)
