@@ -52,13 +52,20 @@
           }
         </p>
       </div>
-      <label class="flex items-center gap-3">
-        Trier par
-        <select class="saisie w-auto" (change)="filter({ tri: tri.value === 'nom' ? null : tri.value })" #tri>
-          <option value="nom" [selected]="!this.tri()">nom</option>
-          <option value="recents" [selected]="this.tri() === 'recents'">nouveauté</option>
-        </select>
-      </label>
+      <fieldset class="flex items-center gap-4">
+        <legend class="sr-only">Trier les produits</legend>
+        <span class="text-gris" aria-hidden="true">Trier par</span>
+        <div class="segments">
+          <label>
+            <input type="radio" name="tri" [checked]="tri() !== 'recents'" (change)="filter({ tri: null })" />
+            <span>Nom</span>
+          </label>
+          <label>
+            <input type="radio" name="tri" [checked]="tri() === 'recents'" (change)="filter({ tri: 'recents' })" />
+            <span>Nouveautés</span>
+          </label>
+        </div>
+      </fieldset>
     </div>
 
     @if (error(); as message) {
