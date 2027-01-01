@@ -18,3 +18,5 @@ jobs:
       - run: npm run build
       - run: docker run --rm --add-host backend:127.0.0.1 -v "$PWD/nginx.conf:/etc/nginx/conf.d/default.conf:ro" nginx:1.29-alpine nginx -t
       - run: npm audit --audit-level=high
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker build -t stratech-frontend:$GITHUB_SHA .
