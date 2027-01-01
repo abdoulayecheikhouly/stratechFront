@@ -18,12 +18,9 @@ import { Field, FieldInput } from '../../../shared/ui/field';
       </div>
       <main class="flex flex-col justify-center px-5 py-16 sm:px-8 lg:px-24">
         <form class="w-full max-w-md space-y-6" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-          @if (activation()) {
+          @if (passwordChangeRequired()) {
             <h1 class="text-titre">Première connexion</h1>
-            <p>Pour accéder à l’administration, entrez votre code d’activation et choisissez un mot de passe personnel de 12 caractères minimum.</p>
-            <app-field label="Code d’activation" [control]="form.controls.code">
-              <input appFieldInput formControlName="code" autocomplete="one-time-code" required />
-            </app-field>
+            <p>Pour accéder à l’administration, choisissez un mot de passe personnel de 12 caractères minimum.</p>
             <app-field label="Nouveau mot de passe" [control]="form.controls.next">
               <input appFieldInput [type]="visible() ? 'text' : 'password'" formControlName="next" autocomplete="new-password" required />
             </app-field>
@@ -50,7 +47,7 @@ import { Field, FieldInput } from '../../../shared/ui/field';
           @if (failure()) {
             <p class="border-l-4 border-erreur pl-4" role="alert">{{ failure() }}</p>
           }
-          <button class="bouton bouton-cuivre w-full" [disabled]="sending()">{{ sending() ? 'Connexion…' : activation() ? 'Changer le mot de passe' : 'Se connecter' }}</button>
+          <button class="bouton bouton-cuivre w-full" [disabled]="sending()">{{ sending() ? 'Connexion…' : passwordChangeRequired() ? 'Changer le mot de passe' : 'Se connecter' }}</button>
           <p class="text-sm text-gris">Mot de passe oublié ? Un administrateur peut vous en attribuer un nouveau dans les réglages.</p>
         </form>
       </main>
@@ -65,15 +62,15 @@ export class Login {
   private readonly router = inject(Router);
 
   protected readonly form = inject(NonNullableFormBuilder).group({
-    code: '', next: '', confirm: '',
+    next: '', confirm: '',
     email: ['', Validators.required],
     password: ['', Validators.required],
   });
-  protected readonly activation = signal(false);
+  protected readonly passwordChangeRequired = signal(false);
 
   protected reset(): void {
     this.form.reset();
-    this.activation.set(false);
+    this.passwordChangeRequired.set(false);
     this.visible.set(false);
     this.failure.set('');
   }
@@ -83,9 +80,9 @@ export class Login {
   protected readonly failure = signal('');
 
   protected async submit(): Promise<void> {
-    const { email, password, code, next, confirm } = this.form.getRawValue();
-    if (this.activation() && (!code.trim() || next.length < 12 || next !== confirm)) {
-      this.failure.set('Vérifiez le code, les 12 caractères minimum et la confirmation du mot de passe.');
+    const { email, password, next, confirm } = this.form.getRawValue();
+    if (this.passwordChangeRequired() && (next.length < 12 || next !== confirm)) {
+      this.failure.set('Saisissez deux fois le même mot de passe de 12 caractères minimum.');
       return;
     }
     this.form.markAllAsTouched();
@@ -96,9 +93,9 @@ export class Login {
     this.failure.set('');
     try {
       const activated = await this.session.login(email, password,
-        this.activation() ? { activationCode: code.trim(), newPassword: next } : undefined);
+        this.passwordChangeRequired() ? { newPassword: next } : undefined);
       if (!activated) {
-        this.activation.set(true);
+        this.passwordChangeRequired.set(true);
         this.visible.set(false);
         return;
       }

@@ -19,9 +19,9 @@ export class Session {
     return this.current();
   }
 
-  async login(email: string, password: string, activation?: { activationCode: string; newPassword: string }): Promise<boolean> {
+  async login(email: string, password: string, change?: { newPassword: string }): Promise<boolean> {
     const response = await firstValueFrom(this.http.post<CurrentUser | { passwordChangeRequired: true }>(
-      '/api/v1/auth/login', { email, password, ...activation },
+      '/api/v1/auth/login', { email, password, ...change },
     ));
     if ('passwordChangeRequired' in response) {
       this.clear();
