@@ -136,6 +136,37 @@
   }
 }
 
+/* Directive appTilt : la carte s'incline, le motif se décale pour donner de la profondeur. */
+.tilt {
+  perspective: 900px;
+}
+
+.tilt-card {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 0.25s ease-out,
+    box-shadow 0.25s ease-out;
+}
+
+.tilt-front {
+  translate: calc(var(--tilt-y, 0deg) / 1deg * 2.2px) calc(var(--tilt-x, 0deg) / 1deg * -2.2px);
+  transition: translate 0.25s ease-out;
+}
+
+@media (hover: hover) {
+  .tilt:hover .tilt-card {
+    box-shadow: 0 1.5rem 2.5rem -1rem rgb(5 6 6 / 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card,
+  .tilt-front {
+    transform: none;
+    translate: none;
+  }
+}
+
 /* Masqué le temps de charger GSAP ; Motion retire l'attribut si l'animation n'a pas lieu. */
 @media (prefers-reduced-motion: no-preference) {
   [data-intro] {

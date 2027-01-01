@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Roots } from '../../shared/brand/roots';
+import { Tilt } from '../../shared/motion/tilt.directive';
 import { ContactBand } from '../../shared/ui/contact-band';
 import { ServiceItem, ServiceList } from '../../shared/ui/service-list';
 import { ConnectionSteps } from './connection-steps';
@@ -8,7 +9,7 @@ import { Hero } from './hero';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Hero, ServiceList, ConnectionSteps, Roots, ContactBand],
+  imports: [RouterLink, Hero, ServiceList, ConnectionSteps, Roots, ContactBand, Tilt],
   templateUrl: './home.html',
 })
 export class Home {

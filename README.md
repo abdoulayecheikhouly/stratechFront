@@ -20,5 +20,6 @@ mock               API simulée
 - **Tailwind et Sass restent dans deux fichiers.** Tailwind 4 se configure en CSS et ne passe pas par Sass.
 - **Couleurs.** Elles sont définies dans `tailwind.css`. Le cuivre et l'acier sont ensuite remplacés par les valeurs des réglages.
 - **Animations.** Tout passe par `Motion`, qui charge GSAP à la demande, respecte le réglage « animations réduites » et nettoie à la sortie de la page.
+- **3D (Three.js).** `shared/three` contient le cadre commun. `features/home/roots-scene.ts` met le symbole en volume et `features/solutions/layers-scene.ts` empile les quatre familles de solutions. Three.js est chargé après la page. Sans accélération graphique, avec « animations réduites » ou l'économie de données, le site garde la version SVG.
 - **React Bits** est une bibliothèque React. Deux de ses idées ont été réécrites en directives Angular : `appSplitHeading` (titre dévoilé ligne par ligne) et `appSpotlight` (halo sous le pointeur).
 - **PWA.** Le service worker ne fonctionne qu'avec le build de production. L'administration n'est jamais mise en cache.

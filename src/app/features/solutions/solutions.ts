@@ -1,40 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Roots } from '../../shared/brand/roots';
 import { ContactBand } from '../../shared/ui/contact-band';
 import { PageBanner } from '../../shared/ui/page-banner';
+import { canRender3d } from '../../shared/three/can-render-3d';
 import { ServiceList } from '../../shared/ui/service-list';
+import { LayersStage } from './layers-stage';
 
 @Component({
   selector: 'app-solutions',
-  imports: [PageBanner, ServiceList, ContactBand, Roots],
-  template: `
-    <app-page-banner title="Des solutions qui couvrent tout votre système" intro="De l’infrastructure au poste de travail, chaque service s’appuie sur les autres." />
-
-    @for (group of groups; track group.id) {
-      <section [id]="group.id" class="grid lg:grid-cols-[minmax(0,36%)_1fr]">
-        <div class="relative min-h-64 overflow-hidden px-5 py-14 sm:px-8 lg:py-18 lg:pl-20" [class]="group.tone">
-          <app-roots class="absolute top-[32%] -right-16 h-[36rem] opacity-80 lg:right-[-7rem]" [class]="group.rootsTone" />
-          <h2 class="relative text-titre">{{ group.title }}</h2>
-          <p class="relative mt-4 max-w-64">{{ group.text }}</p>
-        </div>
-        <app-service-list class="px-5 pt-2 pb-8 sm:px-8 lg:py-14 lg:pr-20 lg:pl-15" [items]="group.items" />
-      </section>
-    }
-
-    <section class="bg-gris-clair">
-      <div class="conteneur grid gap-4 py-16 lg:grid-cols-[1fr_2fr]">
-        <h2 class="text-xl">Autres activités</h2>
-        <p class="max-w-3xl">
-          STRATECH intervient aussi dans l’import-export, le négoce et la distribution, la location de véhicules et le
-          transport de conteneurs.
-        </p>
-      </div>
-    </section>
-
-    <app-contact-band />
-  `,
+  imports: [PageBanner, ServiceList, ContactBand, Roots, LayersStage],
+  templateUrl: './solutions.html',
 })
 export class Solutions {
+  /** La pile en 3D demande la place d'un grand écran ; sinon, les panneaux colorés restent affichés. */
+  protected readonly in3d = signal(matchMedia('(min-width: 1024px)').matches && canRender3d());
+
   protected readonly groups = [
     {
       id: 'infrastructure',

@@ -17,9 +17,9 @@
     <ul class="mt-12 grid gap-8 md:grid-cols-3">
       @for (item of equipment; track item.category) {
         <li>
-          <a routerLink="/produits" [queryParams]="{ categorie: item.category }" class="group block">
-            <span class="relative block aspect-[3/2] overflow-hidden" [class]="item.tone">
-              <app-roots class="absolute transition-transform duration-700 group-hover:scale-110" [class]="item.roots" />
+          <a routerLink="/produits" [queryParams]="{ categorie: item.category }" appTilt class="group block">
+            <span class="tilt-card relative block aspect-[3/2] overflow-hidden" [class]="item.tone">
+              <app-roots class="tilt-front absolute" [class]="item.roots" />
             </span>
             <span class="mt-5 block font-display text-xl leading-snug font-semibold group-hover:underline">{{ item.name }}</span>
             <span class="mt-2 block text-gris">{{ item.text }}</span>
