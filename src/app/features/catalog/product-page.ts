@@ -1,3 +1,5 @@
+import { SiteInfo } from '../../core/services/site-info';
+import { WhatsAppPipe } from '../../shared/ui/whatsapp.pipe';
 import { httpResource } from '@angular/common/http';
 import { Component, computed, effect, inject, input, linkedSignal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
@@ -17,10 +19,11 @@ import { TitleStrategy } from '@angular/router';
 
 @Component({
   selector: 'app-product-page',
-  imports: [RouterLink, ProductIcon, Spotlight, Badge, PricePipe, ProductCard, QuantityInput, ContactBand],
+  imports: [WhatsAppPipe, RouterLink, ProductIcon, Spotlight, Badge, PricePipe, ProductCard, QuantityInput, ContactBand],
   templateUrl: './product-page.html',
 })
 export class ProductPage {
+  protected readonly site = inject(SiteInfo).site;
   readonly slug = input.required<string>();
 
   private readonly cart = inject(QuoteCart);

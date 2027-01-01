@@ -1,3 +1,4 @@
+import { WhatsAppPipe } from '../../shared/ui/whatsapp.pipe';
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SiteInfo } from '../../core/services/site-info';
@@ -6,7 +7,7 @@ import { PhoneLinkPipe } from '../../shared/ui/phone-link.pipe';
 
 @Component({
   selector: 'app-site-footer',
-  imports: [RouterLink, Logo, PhoneLinkPipe],
+  imports: [WhatsAppPipe, RouterLink, Logo, PhoneLinkPipe],
   template: `
     <footer class="bg-noir text-white">
       <div class="conteneur grid gap-12 pt-18 pb-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.4fr_1.2fr]">
@@ -36,6 +37,7 @@ import { PhoneLinkPipe } from '../../shared/ui/phone-link.pipe';
           <ul class="mt-3 text-gris-nuit">
             @if (site().phone; as phone) {
               <li><a class="inline-block py-1.5 hover:text-white" [href]="phone | phoneLink">{{ phone }}</a></li>
+              <li><a target="_blank" rel="noopener noreferrer" class="inline-block py-1.5 hover:text-white" [href]="phone | whatsapp">WhatsApp</a></li>
             }
             @if (site().email; as email) {
               <li><a class="inline-block py-1.5 break-all hover:text-white" [href]="'mailto:' + email">{{ email }}</a></li>

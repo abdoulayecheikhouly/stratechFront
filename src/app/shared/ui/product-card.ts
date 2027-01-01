@@ -19,7 +19,7 @@ export const productTone = (id: number): string =>
     <article class="flex h-full flex-col">
       <a [routerLink]="['/produits', product().slug]" appSpotlight class="relative grid aspect-[7/5] place-items-center overflow-hidden" [class]="tone()" tabindex="-1" aria-hidden="true">
         @if (product().image; as image) {
-          <img [src]="image" alt="" class="size-full object-cover" loading="lazy" />
+          <img [src]="image" alt="" class="size-full bg-white object-contain" loading="lazy" />
         } @else {
           <app-product-icon [name]="product().icon" class="size-26" />
         }

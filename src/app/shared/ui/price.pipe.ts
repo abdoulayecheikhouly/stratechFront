@@ -6,6 +6,6 @@ export class PricePipe implements PipeTransform {
   private readonly locale = inject(LOCALE_ID);
 
   transform(price: number | null): string {
-    return price === null ? 'Prix sur devis' : `${formatNumber(price, this.locale, '1.0-2')} FCFA`;
+    return price === null ? 'Prix sur devis' : `${formatNumber(price, this.locale, '1.0-2')} FCFA (indicatif)`;
   }
 }

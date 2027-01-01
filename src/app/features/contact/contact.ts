@@ -1,3 +1,4 @@
+import { WhatsAppPipe } from '../../shared/ui/whatsapp.pipe';
 import { Component, inject, signal } from '@angular/core';
 import { SiteInfo } from '../../core/services/site-info';
 import { Roots } from '../../shared/brand/roots';
@@ -7,7 +8,7 @@ import { QuoteSent } from '../../shared/ui/quote-sent';
 
 @Component({
   selector: 'app-contact',
-  imports: [QuoteForm, QuoteSent, Roots, PhoneLinkPipe],
+  imports: [WhatsAppPipe, QuoteForm, QuoteSent, Roots, PhoneLinkPipe],
   template: `
     <div class="grid lg:grid-cols-[minmax(0,42%)_1fr]">
       <div class="relative overflow-hidden bg-noir px-5 py-16 text-white sm:px-8 lg:px-20 lg:py-24">
@@ -18,6 +19,7 @@ import { QuoteSent } from '../../shared/ui/quote-sent';
           <dl class="mt-10 space-y-5">
             @if (site().phone; as phone) {
               <div><dt class="font-semibold">Téléphone</dt><dd><a class="text-gris-nuit underline-offset-4 hover:underline" [href]="phone | phoneLink">{{ phone }}</a></dd></div>
+              <div><dt class="font-semibold">WhatsApp</dt><dd><a target="_blank" rel="noopener noreferrer" class="text-gris-nuit underline-offset-4 hover:underline" [href]="phone | whatsapp">{{ phone }}</a></dd></div>
             }
             @if (site().email; as email) {
               <div><dt class="font-semibold">E-mail</dt><dd><a class="text-gris-nuit underline-offset-4 hover:underline" [href]="'mailto:' + email">{{ email }}</a></dd></div>

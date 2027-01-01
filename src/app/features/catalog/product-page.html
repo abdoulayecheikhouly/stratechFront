@@ -12,7 +12,7 @@
       <div>
         <div appSpotlight class="relative grid aspect-[4/3] place-items-center overflow-hidden" [class]="tone(product.id)">
           @if (photo(); as url) {
-            <img [src]="url" [alt]="product.name" class="size-full object-contain" />
+            <img [src]="url" [alt]="product.name" class="size-full bg-white object-contain" />
           } @else {
             <app-product-icon [name]="product.icon" class="size-1/2" />
           }
@@ -22,7 +22,7 @@
             @for (url of product.images; track url; let index = $index) {
               <li>
                 <button type="button" class="block aspect-[4/3] w-full overflow-hidden border-2" [class]="url === photo() ? 'border-acier' : 'border-transparent'" [attr.aria-pressed]="url === photo()" [attr.aria-label]="'Photo ' + (index + 1)" (click)="photo.set(url)">
-                  <img [src]="url" alt="" class="size-full object-cover" />
+                  <img [src]="url" alt="" class="size-full bg-white object-contain" />
                 </button>
               </li>
             }
@@ -41,6 +41,11 @@
           <app-quantity-input [(quantity)]="quantity" [label]="product.name" />
           <button type="button" class="bouton bouton-cuivre" (click)="add(product)">Ajouter au devis</button>
         </div>
+
+        @if (site().phone; as phone) {
+          <a class="bouton mt-4 bg-[#126441] text-white hover:underline" target="_blank" rel="noopener noreferrer"
+             [href]="phone | whatsapp:product.name:quantity()">Confirmer le prix sur WhatsApp</a>
+        }
 
         @if (product.reference || product.specs.length) {
           <h2 class="mt-12 text-xl">Caractéristiques</h2>
