@@ -48,3 +48,4 @@ Thumbs.db
 !.env.example
 *.pem
 *.key
+/tools/ts7/node_modules/

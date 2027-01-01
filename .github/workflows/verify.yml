@@ -14,6 +14,9 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      # Angular 22 requires TS 6. Keep the TS 7 check isolated.
+      - run: npm ci --prefix tools/ts7 --ignore-scripts
+      - run: ./tools/ts7/node_modules/.bin/tsc --noEmit -p tsconfig.app.json
       - run: npm test -- --watch=false
       - run: npm run build
       - run: docker run --rm --add-host backend:127.0.0.1 -v "$PWD/nginx.conf:/etc/nginx/conf.d/default.conf:ro" nginx:1.29-alpine nginx -t
