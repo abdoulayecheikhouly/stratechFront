@@ -25,6 +25,14 @@ const FALLBACK: Site = {
     { title: 'Entreprise', slug: 'entreprise', builtIn: true },
   ],
   footer: [],
+  home: {
+    title: 'Le matériel, fourni et installé',
+    cards: [
+      { title: 'Informatique et bureautique', text: 'Ordinateurs, accessoires, logiciels et équipements multimédia.', image: '/accueil/informatique.webp', categoryId: null, categorySlug: 'ordinateurs-et-accessoires' },
+      { title: 'Télésurveillance et contrôle d’accès', text: 'Caméras, sécurité réseau et gestion des entrées.', image: '/accueil/telesurveillance.webp', categoryId: null, categorySlug: 'telesurveillance' },
+      { title: 'Matériel de conférence', text: 'Équipement des salles de réunion et de présentation.', image: '/accueil/conference.webp', categoryId: null, categorySlug: 'materiel-de-conference' },
+    ],
+  },
 };
 
 @Injectable({ providedIn: 'root' })
@@ -33,7 +41,7 @@ export class SiteInfo {
   private readonly root = inject(DOCUMENT).documentElement;
   private readonly meta = inject(Meta);
 
-  readonly site = computed(() => (this.resource.hasValue() ? this.resource.value() : FALLBACK));
+  readonly site = computed(() => (this.resource.hasValue() ? { ...FALLBACK, ...this.resource.value() } : FALLBACK));
 
   constructor() {
     effect(() => {

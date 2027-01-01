@@ -11,24 +11,33 @@
 
 <app-connection-steps />
 
-<section class="bg-gris-clair">
-  <div class="conteneur py-22 lg:py-30">
-    <h2 class="text-titre">Le matériel, fourni et installé</h2>
-    <ul class="mt-12 grid gap-8 md:grid-cols-3">
-      @for (item of equipment; track item.category) {
-        <li>
-          <a routerLink="/produits" [queryParams]="{ categorie: item.category }" appTilt class="group block">
-            <span class="tilt-card relative block aspect-[3/2] overflow-hidden" [class]="item.tone">
-              <app-roots class="tilt-front absolute" [class]="item.roots" />
-            </span>
-            <span class="mt-5 block font-display text-xl leading-snug font-semibold group-hover:underline">{{ item.name }}</span>
-            <span class="mt-2 block text-gris">{{ item.text }}</span>
-          </a>
-        </li>
-      }
-    </ul>
-    <a routerLink="/produits" class="bouton bouton-noir mt-12">Voir les produits</a>
-  </div>
-</section>
+@if (site().home; as home) {
+  @if (home.cards.length) {
+    <section class="bg-gris-clair">
+      <div class="conteneur py-22 lg:py-30">
+        <h2 class="text-titre">{{ home.title }}</h2>
+        <ul class="mt-12 grid gap-8 md:grid-cols-3">
+          @for (card of home.cards; track $index) {
+            @let pattern = patterns[$index % patterns.length];
+            <li>
+              <a routerLink="/produits" [queryParams]="{ categorie: card.categorySlug }" appTilt class="group block">
+                <span class="tilt-card relative block aspect-[3/2] overflow-hidden" [class]="pattern.tone">
+                  @if (card.image; as image) {
+                    <img [src]="image" alt="" loading="lazy" class="tilt-zoom tilt-zoom-doux size-full object-cover" />
+                  } @else {
+                    <app-roots class="tilt-front absolute" [class]="pattern.roots" />
+                  }
+                </span>
+                <span class="mt-5 block font-display text-xl leading-snug font-semibold group-hover:underline">{{ card.title }}</span>
+                <span class="mt-2 block text-gris">{{ card.text }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+        <a routerLink="/produits" class="bouton bouton-noir mt-12">Voir les produits</a>
+      </div>
+    </section>
+  }
+}
 
 <app-contact-band />

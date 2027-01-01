@@ -227,6 +227,10 @@
   transition: transform 0.35s ease-out;
 }
 
+.tilt-zoom-doux {
+  --zoom: 1.15;
+}
+
 .tilt-zoom-fort {
   --zoom: 2.4;
 }

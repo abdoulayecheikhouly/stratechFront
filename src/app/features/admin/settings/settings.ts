@@ -1,5 +1,5 @@
 import { HttpClient, httpResource } from '@angular/common/http';
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal, viewChild } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -11,13 +11,14 @@ import { Notify } from '../../../core/services/notify';
 import { SiteInfo } from '../../../core/services/site-info';
 import { AdminHeading } from '../../../shared/ui/admin-heading';
 import { LoadError } from '../../../shared/ui/load-error';
+import { HomeSectionSettings } from './home-section';
 import { Users } from './users';
 
 const COLOR = Validators.pattern(/^#[0-9A-Fa-f]{6}$/);
 
 @Component({
   selector: 'app-settings',
-  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSlideToggleModule, AdminHeading, LoadError, Users],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSlideToggleModule, AdminHeading, LoadError, HomeSectionSettings, Users],
   templateUrl: './settings.html',
   host: { '(window:beforeunload)': 'warnBeforeUnload($event)' },
 })
@@ -25,6 +26,8 @@ export class Settings implements HasUnsavedChanges {
   private readonly http = inject(HttpClient);
   private readonly notify = inject(Notify);
   private readonly info = inject(SiteInfo);
+
+  private readonly homeSection = viewChild.required(HomeSectionSettings);
 
   protected readonly settings = httpResource<SiteSettings>(() => '/api/v1/admin/settings');
   protected readonly saving = signal(false);
@@ -58,11 +61,11 @@ export class Settings implements HasUnsavedChanges {
   }
 
   hasUnsavedChanges(): boolean {
-    return this.form.dirty;
+    return this.form.dirty || this.homeSection().hasUnsavedChanges();
   }
 
   protected warnBeforeUnload(event: BeforeUnloadEvent): void {
-    if (this.form.dirty) {
+    if (this.hasUnsavedChanges()) {
       event.preventDefault();
     }
   }

@@ -66,6 +66,16 @@ let settings = {
   seoDescription: 'STRATECH conçoit, installe et maintient les systèmes qui relient votre entreprise.', maintenance: false,
 };
 
+let home = {
+  title: 'Le matériel, fourni et installé',
+  cards: [
+    { title: 'Informatique et bureautique', text: 'Ordinateurs, accessoires, logiciels et équipements multimédia.', image: '/accueil/informatique.webp', categoryId: 1 },
+    { title: 'Télésurveillance et contrôle d’accès', text: 'Caméras, sécurité réseau et gestion des entrées.', image: '/accueil/telesurveillance.webp', categoryId: 5 },
+    { title: 'Matériel de conférence', text: 'Équipement des salles de réunion et de présentation.', image: '/accueil/conference.webp', categoryId: 7 },
+  ],
+};
+const homeView = () => ({ ...home, cards: home.cards.map((card) => ({ ...card, categorySlug: categories.find((item) => item.id === card.categoryId && item.published)?.slug ?? null })) });
+
 const users = [{ id: 1, fullName: 'Administrateur principal', email: 'admin@exemple.test', role: 'ADMIN', enabled: true }];
 
 const quotes = [
@@ -135,7 +145,7 @@ function route(method, url, body) {
 
   if (path === '/site') {
     const { quoteEmail, quoteAcknowledgement, ...visible } = settings;
-    return { ...visible, menu: links('MENU'), footer: links('FOOTER') };
+    return { ...visible, menu: links('MENU'), footer: links('FOOTER'), home: homeView() };
   }
   if (path === '/categories') return categories.filter((item) => item.published).map(withCount);
   if (path === '/products') return paged(searchProducts(params).filter(published), params, 9, (item) => summary(item, settings.showPrices));
@@ -170,6 +180,10 @@ function route(method, url, body) {
   const list = { categories, products, pages, users }[resource];
 
   if (resource === 'dashboard') return { newQuotes: quotes.filter((quote) => quote.status === 'NEW').length, quotesInProgress: quotes.filter((quote) => quote.status === 'IN_PROGRESS').length, products: products.length, categories: categories.length };
+  if (resource === 'settings' && id === 'home') {
+    if (method === 'PUT') home = body;
+    return homeView();
+  }
   if (resource === 'settings') return method === 'PUT' ? (settings = { ...settings, ...body }) : settings;
   if (resource === 'quotes') {
     if (method === 'PUT') return Object.assign(found(quotes.find((quote) => quote.id === Number(id))), body);

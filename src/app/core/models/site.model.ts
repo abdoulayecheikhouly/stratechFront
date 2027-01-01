@@ -4,6 +4,20 @@ export interface PageLink {
   builtIn: boolean;
 }
 
+export interface HomeCard {
+  title: string;
+  text: string;
+  /** Sans image, le bloc affiche le motif de racines. */
+  image: string | null;
+  categoryId: number | null;
+  categorySlug?: string | null;
+}
+
+export interface HomeSection {
+  title: string;
+  cards: HomeCard[];
+}
+
 export interface Site {
   siteName: string;
   tagline: string;
@@ -19,9 +33,10 @@ export interface Site {
   maintenance: boolean;
   menu: PageLink[];
   footer: PageLink[];
+  home: HomeSection;
 }
 
-export interface SiteSettings extends Omit<Site, 'menu' | 'footer'> {
+export interface SiteSettings extends Omit<Site, 'menu' | 'footer' | 'home'> {
   quoteEmail: string;
   quoteAcknowledgement: boolean;
 }
