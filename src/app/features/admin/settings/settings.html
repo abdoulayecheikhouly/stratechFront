@@ -1,0 +1,52 @@
+<form id="reglages" [formGroup]="form" (ngSubmit)="save()" novalidate class="space-y-6">
+  <app-admin-heading title="Réglages du site"><button class="bouton bouton-noir" [disabled]="saving()">{{ saving() ? 'Enregistrement…' : 'Enregistrer' }}</button></app-admin-heading>
+
+  @if (settings.error()) {
+    <app-load-error [error]="settings.error()" (retry)="settings.reload()" />
+  }
+
+  <section class="panneau grid gap-5 sm:grid-cols-2">
+    <h2 class="text-xl sm:col-span-2">Identité</h2>
+    <mat-form-field><mat-label>Nom du site</mat-label><input matInput formControlName="siteName" required /><mat-error>Indiquez le nom du site.</mat-error></mat-form-field>
+    <mat-form-field><mat-label>Signature</mat-label><input matInput formControlName="tagline" maxlength="120" /></mat-form-field>
+  </section>
+
+  <section class="panneau grid gap-5 sm:grid-cols-2">
+    <h2 class="text-xl sm:col-span-2">Coordonnées</h2>
+    <mat-form-field><mat-label>Téléphone</mat-label><input matInput type="tel" formControlName="phone" maxlength="40" /></mat-form-field>
+    <mat-form-field><mat-label>E-mail</mat-label><input matInput type="email" formControlName="email" /><mat-error>Cette adresse e-mail semble incomplète.</mat-error></mat-form-field>
+    <mat-form-field><mat-label>Adresse</mat-label><input matInput formControlName="address" maxlength="300" /></mat-form-field>
+    <mat-form-field><mat-label>Horaires</mat-label><input matInput formControlName="openingHours" maxlength="200" /></mat-form-field>
+  </section>
+
+  <section class="panneau grid gap-5 sm:grid-cols-2">
+    <h2 class="text-xl sm:col-span-2">Apparence</h2>
+    @for (color of colors; track color.label) {
+      <div class="flex items-start gap-4">
+        <input type="color" class="h-12 w-14 shrink-0 cursor-pointer" [attr.aria-label]="color.label" [formControl]="color.control" />
+        <mat-form-field><mat-label>{{ color.label }}</mat-label><input matInput [formControl]="color.control" /><mat-hint>{{ color.help }}</mat-hint><mat-error>Utilisez une couleur comme #DB9A55.</mat-error></mat-form-field>
+      </div>
+    }
+  </section>
+
+  <section class="panneau grid gap-5">
+    <h2 class="text-xl">Demandes de devis</h2>
+    <mat-form-field><mat-label>Recevoir les demandes à cette adresse</mat-label><input matInput type="email" formControlName="quoteEmail" /><mat-error>Cette adresse e-mail semble incomplète.</mat-error></mat-form-field>
+    <mat-slide-toggle formControlName="quoteAcknowledgement">Confirmer la réception au client par e-mail</mat-slide-toggle>
+    <mat-slide-toggle formControlName="showPrices">Afficher les prix dans le catalogue</mat-slide-toggle>
+  </section>
+
+  <section class="panneau grid gap-5">
+    <h2 class="text-xl">Référencement</h2>
+    <mat-form-field><mat-label>Titre dans les moteurs de recherche</mat-label><input matInput formControlName="seoTitle" maxlength="70" /></mat-form-field>
+    <mat-form-field><mat-label>Description</mat-label><textarea matInput rows="2" formControlName="seoDescription" maxlength="170"></textarea></mat-form-field>
+  </section>
+
+  <section class="panneau grid gap-3">
+    <h2 class="text-xl">Maintenance</h2>
+    <mat-slide-toggle formControlName="maintenance">Afficher une page d’attente aux visiteurs</mat-slide-toggle>
+    <p class="text-sm text-gris">L’administration reste accessible.</p>
+  </section>
+</form>
+
+<app-users class="mt-6 block" />

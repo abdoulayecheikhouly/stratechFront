@@ -1,0 +1,49 @@
+<app-page-banner
+  tone="acier"
+  title="La technologie, inspirée des systèmes naturels"
+  intro="STRATECH est spécialisée dans les solutions technologiques, les infrastructures numériques et la transformation digitale."
+/>
+
+<section class="conteneur grid gap-10 py-22 lg:grid-cols-2 lg:gap-20 lg:py-30">
+  <h2 class="text-titre">Un réseau bien conçu se comporte comme un écosystème</h2>
+  <div class="max-w-2xl">
+    <p class="font-serif text-chapo font-medium">
+      Dans la nature, tout système vivant repose sur la connexion, la circulation et la distribution. Nous appliquons ce
+      principe aux architectures que nous construisons.
+    </p>
+    <p class="mt-6 text-gris">
+      Chaque réseau est stable à la base, centralisé dans sa structure et fluide dans sa distribution. L’information
+      circule, les équipes restent reliées et le système peut grandir avec l’entreprise.
+    </p>
+  </div>
+</section>
+
+<section class="bg-noir text-white">
+  <div class="conteneur py-22 lg:py-26">
+    <h2 class="max-w-xl text-titre">Trois parties, un seul système</h2>
+    <div class="relative mt-12 lg:mt-4 lg:h-[44rem]">
+      <app-roots grow="scroll" class="mx-auto h-96 w-max text-gris lg:h-full" />
+      <ul class="mt-12 grid gap-8 md:grid-cols-3 lg:mt-0 lg:block">
+        @for (part of parts; track part.name) {
+          <li class="lg:absolute lg:w-76 lg:-translate-y-4" [class]="part.place">
+            <span class="absolute top-4 hidden h-0.5 bg-cuivre lg:block" [class]="part.line" aria-hidden="true"></span>
+            <h3 class="text-xl">{{ part.name }}</h3>
+            <p class="mt-2 text-gris-nuit">{{ part.text }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="bg-gris-clair">
+  <div class="conteneur grid items-center gap-10 py-22 lg:grid-cols-2 lg:gap-20">
+    <p class="font-serif text-[clamp(3rem,2rem+5vw,6rem)] leading-[0.95] font-medium tracking-tight" lang="en">Rooted in connectivity</p>
+    <div class="max-w-xl space-y-5">
+      <p><strong lang="en">Rooted</strong> : les racines, base des infrastructures. Elles apportent la stabilité et permettent à l’information de circuler.</p>
+      <p><strong lang="en">Connectivity</strong> : les réseaux, les flux de données et les systèmes qui relient les entreprises, les personnes et les technologies.</p>
+    </div>
+  </div>
+</section>
+
+<app-contact-band />

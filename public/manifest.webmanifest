@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "STRATECH",
+  "short_name": "STRATECH",
+  "description": "Réseaux, logiciels, équipements et support pour les entreprises.",
+  "lang": "fr",
+  "display": "standalone",
+  "scope": "/",
+  "start_url": "/",
+  "theme_color": "#050606",
+  "background_color": "#050606",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Nos produits", "url": "/produits" },
+    { "name": "Ma demande de devis", "url": "/devis" }
+  ]
+}

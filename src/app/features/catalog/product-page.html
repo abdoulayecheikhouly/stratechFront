@@ -1,0 +1,82 @@
+@if (product(); as product) {
+  <article class="conteneur pt-8 pb-18 lg:pt-10 lg:pb-24">
+    <nav aria-label="Fil d’Ariane" class="text-sm text-gris">
+      <ol class="flex flex-wrap gap-x-2">
+        <li><a class="hover:underline" routerLink="/produits">Produits</a> /</li>
+        <li><a class="hover:underline" routerLink="/produits" [queryParams]="{ categorie: product.categorySlug }">{{ product.categoryName }}</a> /</li>
+        <li class="text-noir" aria-current="page">{{ product.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <div appSpotlight class="relative grid aspect-[4/3] place-items-center overflow-hidden" [class]="tone(product.id)">
+          @if (photo(); as url) {
+            <img [src]="url" [alt]="product.name" class="size-full object-contain" />
+          } @else {
+            <app-product-icon [name]="product.icon" class="size-1/2" />
+          }
+        </div>
+        @if (product.images.length > 1) {
+          <ul class="mt-4 grid grid-cols-4 gap-4">
+            @for (url of product.images; track url; let index = $index) {
+              <li>
+                <button type="button" class="block aspect-[4/3] w-full overflow-hidden border-2" [class]="url === photo() ? 'border-acier' : 'border-transparent'" [attr.aria-pressed]="url === photo()" [attr.aria-label]="'Photo ' + (index + 1)" (click)="photo.set(url)">
+                  <img [src]="url" alt="" class="size-full object-cover" />
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div>
+        <h1 class="text-titre">{{ product.name }}</h1>
+        <p class="mt-5 max-w-xl whitespace-pre-line">{{ product.description }}</p>
+        <p class="mt-6 flex flex-wrap items-center gap-4">
+          <app-badge [tone]="product.availability === 'IN_STOCK' ? 'acier' : 'cuivre'">{{ availability[product.availability] }}</app-badge>
+          <strong class="text-lg">{{ product.price | price }}</strong>
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <app-quantity-input [(quantity)]="quantity" [label]="product.name" />
+          <button type="button" class="bouton bouton-cuivre" (click)="add(product)">Ajouter au devis</button>
+        </div>
+
+        @if (product.reference || product.specs.length) {
+          <h2 class="mt-12 text-xl">Caractéristiques</h2>
+          <dl class="mt-3">
+            @if (product.reference) {
+              <div class="flex justify-between gap-6 border-b border-trait py-3"><dt class="text-gris">Référence</dt><dd class="text-right">{{ product.reference }}</dd></div>
+            }
+            @for (spec of product.specs; track spec.label) {
+              <div class="flex justify-between gap-6 border-b border-trait py-3"><dt class="text-gris">{{ spec.label }}</dt><dd class="text-right">{{ spec.value }}</dd></div>
+            }
+          </dl>
+        }
+      </div>
+    </div>
+  </article>
+
+  @if (product.related.length) {
+    <section class="bg-gris-clair">
+      <div class="conteneur py-18 lg:py-24">
+        <h2 class="text-titre">Dans la même catégorie</h2>
+        <ul class="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          @for (other of product.related; track other.id) {
+            <li><app-product-card [product]="other" class="h-full" /></li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+} @else if (error()) {
+  <div class="conteneur py-30" role="alert">
+    <h1 class="text-titre">Produit indisponible</h1>
+    <p class="mt-4">{{ error() }}</p>
+    <a routerLink="/produits" class="bouton bouton-noir mt-8">Voir tous les produits</a>
+  </div>
+} @else {
+  <div class="conteneur min-h-[70dvh] py-30" role="status">Chargement du produit…</div>
+}
+
+<app-contact-band />

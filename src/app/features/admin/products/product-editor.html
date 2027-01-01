@@ -1,0 +1,121 @@
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <app-admin-heading [title]="isNew() ? 'Ajouter un produit' : 'Modifier un produit'">
+    <div class="flex items-center gap-5">
+      <a routerLink="/admin/produits" class="lien">Annuler</a>
+      <button class="bouton bouton-noir" [disabled]="saving() || uploading()">{{ saving() ? 'Enregistrement…' : 'Enregistrer' }}</button>
+    </div>
+  </app-admin-heading>
+
+  @if (product.error()) {
+    <app-load-error [error]="product.error()" (retry)="product.reload()" />
+  } @else {
+    <div class="grid items-start gap-6 xl:grid-cols-[1fr_21rem]">
+      <div class="space-y-6">
+        <section class="panneau grid gap-5 sm:grid-cols-2">
+          <h2 class="text-xl sm:col-span-2">Informations</h2>
+          <mat-form-field class="sm:col-span-2">
+            <mat-label>Nom du produit</mat-label>
+            <input matInput formControlName="name" required />
+            <mat-error>Indiquez le nom du produit.</mat-error>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Catégorie</mat-label>
+            <mat-select formControlName="categoryId" required>
+              @for (category of categoryList(); track category.id) {
+                <mat-option [value]="category.id">{{ category.name }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>Choisissez une catégorie.</mat-error>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Référence</mat-label>
+            <input matInput formControlName="reference" />
+          </mat-form-field>
+          <mat-form-field class="sm:col-span-2">
+            <mat-label>Description</mat-label>
+            <textarea matInput formControlName="description" rows="6"></textarea>
+          </mat-form-field>
+        </section>
+
+        <section class="panneau" formArrayName="specs">
+          <h2 class="text-xl">Caractéristiques</h2>
+          @for (spec of form.controls.specs.controls; track spec; let index = $index) {
+            <div class="mt-5 grid gap-4 sm:grid-cols-[1fr_1fr_auto]" [formGroupName]="index">
+              <mat-form-field>
+                <mat-label>Intitulé</mat-label>
+                <input matInput formControlName="label" />
+                <mat-error>Indiquez l’intitulé.</mat-error>
+              </mat-form-field>
+              <mat-form-field>
+                <mat-label>Valeur</mat-label>
+                <input matInput formControlName="value" />
+                <mat-error>Indiquez la valeur.</mat-error>
+              </mat-form-field>
+              <button type="button" class="lien min-h-11 text-sm" [attr.aria-label]="'Retirer la caractéristique ' + (index + 1)" (click)="removeSpec(index)">Retirer</button>
+            </div>
+          }
+          <button type="button" class="lien mt-4 min-h-11 text-sm" (click)="addSpec()">Ajouter une caractéristique</button>
+        </section>
+      </div>
+
+      <div class="space-y-6">
+        <section class="panneau grid gap-5">
+          <h2 class="text-xl">Publication</h2>
+          <mat-form-field>
+            <mat-label>Statut</mat-label>
+            <mat-select formControlName="status">
+              <mat-option value="PUBLISHED">Publié</mat-option>
+              <mat-option value="DRAFT">Brouillon</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Disponibilité</mat-label>
+            <mat-select formControlName="availability">
+              <mat-option value="IN_STOCK">En stock</mat-option>
+              <mat-option value="ON_ORDER">Sur commande</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field>
+            <mat-label>Prix en FCFA</mat-label>
+            <input matInput type="number" min="0" formControlName="price" />
+            <mat-hint>Vide : « Prix sur devis »</mat-hint>
+            <mat-error>Le prix ne peut pas être négatif.</mat-error>
+          </mat-form-field>
+        </section>
+
+        <section class="panneau">
+          <h2 class="text-xl">Photos</h2>
+          @if (images().length) {
+            <ul class="mt-4 grid grid-cols-2 gap-3">
+              @for (url of images(); track url; let index = $index) {
+                <li>
+                  <img [src]="url" [alt]="'Photo ' + (index + 1)" class="aspect-[4/3] w-full rounded object-cover" />
+                  <button type="button" class="lien min-h-11 text-sm" [attr.aria-label]="'Retirer la photo ' + (index + 1)" (click)="removeImage(url)">Retirer</button>
+                </li>
+              }
+            </ul>
+          } @else {
+            <div class="mt-4 grid aspect-[8/5] place-items-center rounded bg-acier text-white">
+              <app-product-icon [name]="form.controls.icon.value" class="size-24" />
+            </div>
+            <mat-form-field class="mt-4">
+              <mat-label>Illustration sans photo</mat-label>
+              <mat-select formControlName="icon">
+                @for (icon of icons; track icon[0]) {
+                  <mat-option [value]="icon[0]">{{ icon[1].label }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          }
+          @if (images().length < maxPhotos) {
+            <label class="mt-4 flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded border border-dashed border-gris text-sm font-semibold focus-within:outline-3 focus-within:outline-cuivre hover:bg-gris-clair">
+              <app-icon name="plus" />{{ uploading() ? 'Envoi…' : 'Ajouter des photos' }}
+              <input #file type="file" class="sr-only" accept="image/jpeg,image/png,image/webp" multiple [disabled]="uploading()" (change)="upload(file)" />
+            </label>
+            <p class="mt-2 text-sm text-gris">JPEG, PNG ou WebP, 5 Mo au maximum.</p>
+          }
+        </section>
+      </div>
+    </div>
+  }
+</form>

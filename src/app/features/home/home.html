@@ -1,0 +1,34 @@
+<app-hero />
+
+<section class="conteneur grid gap-12 py-22 lg:grid-cols-[1fr_2fr] lg:gap-20 lg:py-30">
+  <div class="lg:sticky lg:top-36 lg:self-start">
+    <h2 class="text-titre">Une structure, sept métiers</h2>
+    <p class="mt-5 max-w-sm text-gris">Un seul interlocuteur, de l’étude du besoin à la maintenance quotidienne.</p>
+    <a routerLink="/solutions" class="bouton bouton-noir mt-8">Toutes nos solutions</a>
+  </div>
+  <app-service-list [items]="services" />
+</section>
+
+<app-connection-steps />
+
+<section class="bg-gris-clair">
+  <div class="conteneur py-22 lg:py-30">
+    <h2 class="text-titre">Le matériel, fourni et installé</h2>
+    <ul class="mt-12 grid gap-8 md:grid-cols-3">
+      @for (item of equipment; track item.category) {
+        <li>
+          <a routerLink="/produits" [queryParams]="{ categorie: item.category }" class="group block">
+            <span class="relative block aspect-[3/2] overflow-hidden" [class]="item.tone">
+              <app-roots class="absolute transition-transform duration-700 group-hover:scale-110" [class]="item.roots" />
+            </span>
+            <span class="mt-5 block font-display text-xl leading-snug font-semibold group-hover:underline">{{ item.name }}</span>
+            <span class="mt-2 block text-gris">{{ item.text }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+    <a routerLink="/produits" class="bouton bouton-noir mt-12">Voir les produits</a>
+  </div>
+</section>
+
+<app-contact-band />

@@ -1,0 +1,89 @@
+<app-admin-heading title="Demandes de devis" />
+<div class="grid items-start gap-6 xl:grid-cols-[1fr_22rem]">
+  <section class="panneau">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <mat-form-field>
+        <mat-label>Rechercher</mat-label>
+        <input #term matInput type="search" placeholder="Client ou numéro" [value]="q() ?? ''" (change)="filter({ q: term.value.trim() || null })" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Statut</mat-label>
+        <mat-select [value]="statut() ?? ''" (selectionChange)="filter({ statut: $event.value || null })">
+          <mat-option value="">Tous</mat-option>
+          @for (status of statuses; track status[0]) {
+            <mat-option [value]="status[0]">{{ status[1] }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (quotes.error()) {
+      <app-load-error class="mt-6 block" [error]="quotes.error()" (retry)="quotes.reload()" />
+    } @else if (result(); as found) {
+      @if (found.content.length) {
+        <div class="mt-4 overflow-x-auto">
+          <table class="tableau">
+            <thead><tr><th>Numéro</th><th>Client</th><th>Besoin</th><th>Reçue le</th><th>Statut</th></tr></thead>
+            <tbody>
+              @for (quote of found.content; track quote.id) {
+                <tr [class.bg-gris-clair]="quote.id === selected()?.id">
+                  <td><button type="button" class="lien whitespace-nowrap" [attr.aria-pressed]="quote.id === selected()?.id" (click)="selected.set(quote)">{{ quote.number }}</button></td>
+                  <td>{{ quote.company || quote.customerName }}</td>
+                  <td>{{ summary(quote) }}</td>
+                  <td class="whitespace-nowrap">{{ quote.createdAt | date: 'd MMM y' }}</td>
+                  <td><app-quote-status-badge [status]="quote.status" /></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-pagination class="mt-5 block" [current]="page()" [total]="found.totalPages" />
+      } @else {
+        <p class="mt-6 text-gris">Aucune demande ne correspond à ces critères.</p>
+      }
+    }
+  </section>
+
+  @if (selected(); as quote) {
+    <section class="panneau" aria-labelledby="detail">
+      <h2 id="detail" class="text-xl">Demande {{ quote.number }}</h2>
+      <dl class="mt-5 space-y-3 text-sm">
+        @for (line of [['Contact', quote.customerName], ['Entreprise', quote.company], ['E-mail', quote.email], ['Téléphone', quote.phone], ['Domaine', quote.topic]]; track line[0]) {
+          @if (line[1]) {
+            <div class="flex justify-between gap-4"><dt class="text-gris">{{ line[0] }}</dt><dd class="text-right break-words">{{ line[1] }}</dd></div>
+          }
+        }
+      </dl>
+      @if (quote.items.length) {
+        <h3 class="mt-6 text-base">Produits demandés</h3>
+        <ul class="mt-1 text-sm">
+          @for (item of quote.items; track $index) {
+            <li class="flex justify-between gap-4 border-b border-trait py-2.5"><span>{{ item.productName }}</span><strong>× {{ item.quantity }}</strong></li>
+          }
+        </ul>
+      }
+      @if (quote.message) {
+        <h3 class="mt-6 text-base">Message</h3>
+        <p class="mt-1 text-sm break-words whitespace-pre-line">{{ quote.message }}</p>
+      }
+      <form class="mt-6 grid gap-4" [formGroup]="form" (ngSubmit)="save(quote)">
+        <mat-form-field>
+          <mat-label>Statut</mat-label>
+          <mat-select formControlName="status">
+            @for (status of statuses; track status[0]) {
+              <mat-option [value]="status[0]">{{ status[1] }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Note interne</mat-label>
+          <textarea matInput rows="3" formControlName="internalNote" maxlength="4000"></textarea>
+        </mat-form-field>
+        <div class="flex flex-wrap items-center gap-5">
+          <button class="bouton bouton-cuivre" [disabled]="saving()">Enregistrer</button>
+          <a class="lien" [href]="mailto()">Répondre par e-mail</a>
+        </div>
+      </form>
+    </section>
+  }
+</div>

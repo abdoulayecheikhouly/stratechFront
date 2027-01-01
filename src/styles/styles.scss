@@ -1,0 +1,72 @@
+@use '@angular/material' as mat;
+
+// Thème Angular Material accordé à la charte. Les couleurs pointent vers les variables de Tailwind.
+html {
+  color-scheme: light;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        theme-type: light,
+      ),
+      typography: (
+        plain-family: 'DM Sans Variable',
+        brand-family: 'Bricolage Grotesque Variable',
+      ),
+      density: -1,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      primary: var(--color-acier),
+      on-primary: #fff,
+      primary-container: var(--color-gris-clair),
+      on-primary-container: var(--color-noir),
+      secondary-container: var(--color-gris-clair),
+      on-secondary-container: var(--color-noir),
+      surface: #fff,
+      surface-container: #fff,
+      surface-container-high: #fff,
+      surface-variant: var(--color-gris-clair),
+      on-surface: var(--color-noir),
+      on-surface-variant: var(--color-gris),
+      outline: var(--color-gris),
+      outline-variant: var(--color-trait),
+      error: var(--color-erreur),
+      corner-extra-small: 4px,
+      corner-extra-large: 6px,
+    )
+  );
+
+  @include mat.sidenav-overrides(
+    (
+      container-shape: 0,
+    )
+  );
+
+  @include mat.button-overrides(
+    (
+      filled-container-shape: 4px,
+      text-container-shape: 4px,
+    )
+  );
+
+  @include mat.snack-bar-overrides(
+    (
+      container-color: var(--color-noir),
+      supporting-text-color: #fff,
+      button-color: var(--color-cuivre),
+    )
+  );
+}
+
+// La remise à zéro de Tailwind dessine une bordure au milieu des champs "outline" de Material.
+.mdc-notched-outline__notch {
+  border-right-style: none;
+}
+
+mat-form-field {
+  width: 100%;
+}

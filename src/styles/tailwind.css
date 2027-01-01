@@ -1,0 +1,144 @@
+/* Tailwind 4 se configure en CSS et ne passe pas par Sass : ce fichier reste séparé de styles.scss. */
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/cormorant-garamond';
+@import 'lenis/dist/lenis.css';
+
+@theme {
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-sans: 'DM Sans Variable', sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', serif;
+
+  /* Charte STRATECH. Cuivre et acier sont modifiables dans Administration > Réglages. */
+  --color-noir: #050606;
+  --color-noir-2: #15181a;
+  --color-gris: #6f6f6e;
+  --color-gris-clair: #f0f1f1;
+  --color-gris-nuit: #b9bec1;
+  --color-trait: #d5d7d8;
+  --color-trait-nuit: #33383b;
+  --color-cuivre: #db9a55;
+  --color-acier: #2c4c5d;
+  --color-erreur: #a3241b;
+
+  --text-accroche: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
+  --text-accroche--line-height: 1.02;
+  --text-accroche--letter-spacing: -0.035em;
+  --text-titre: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
+  --text-titre--line-height: 1.12;
+  --text-titre--letter-spacing: -0.025em;
+  --text-chapo: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  --text-chapo--line-height: 1.35;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-base text-noir antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold text-balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-cuivre);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .conteneur {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-20;
+  }
+
+  .bouton {
+    @apply inline-flex min-h-13 items-center justify-center gap-2 rounded px-7 py-3 font-semibold transition-colors disabled:opacity-60;
+  }
+
+  .bouton-cuivre {
+    @apply bg-cuivre text-noir hover:bg-noir hover:text-white;
+  }
+
+  .sur-noir .bouton-cuivre {
+    @apply hover:bg-white hover:text-noir;
+  }
+
+  .bouton-noir {
+    @apply bg-noir text-white hover:bg-acier;
+  }
+
+  .bouton-contour {
+    @apply border border-current hover:bg-white hover:text-noir;
+  }
+
+  .lien {
+    @apply font-semibold underline underline-offset-4 hover:decoration-2;
+  }
+
+  .saisie {
+    @apply min-h-13 w-full rounded border border-gris bg-white px-4 py-3 text-base placeholder:text-gris;
+  }
+
+  .saisie[aria-invalid='true'] {
+    @apply border-2 border-erreur;
+  }
+
+  .filtre {
+    @apply flex min-h-11 items-center rounded border border-trait px-4 whitespace-nowrap hover:bg-gris-clair lg:rounded-none lg:border-0 lg:border-l-4 lg:border-transparent lg:px-3 lg:whitespace-normal;
+  }
+
+  .filtre[aria-current] {
+    @apply border-cuivre bg-gris-clair font-semibold;
+  }
+
+  .panneau {
+    @apply rounded border border-trait bg-white p-6;
+  }
+
+  .tableau {
+    @apply w-full text-left text-sm;
+  }
+
+  .tableau th {
+    @apply px-3 py-2 font-normal text-gris;
+  }
+
+  .tableau td {
+    @apply border-t border-trait px-3 py-3;
+  }
+}
+
+/* Halo de la directive appSpotlight. */
+.halo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(18rem circle at var(--halo-x) var(--halo-y), rgb(255 255 255 / 0.28), transparent 70%);
+}
+
+@media (hover: hover) {
+  .halo:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Masqué le temps de charger GSAP ; Motion retire l'attribut si l'animation n'a pas lieu. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-intro] {
+    opacity: 0;
+  }
+}
