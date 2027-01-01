@@ -26,6 +26,7 @@ import { InstallButton } from '../../shared/ui/install-button';
             >{{ link.title }}</a
           >
         }
+        <app-install-button class="hidden xl:not-empty:block" />
         <a routerLink="/contact" class="bouton bouton-cuivre">Nous contacter</a>
       </nav>
 
