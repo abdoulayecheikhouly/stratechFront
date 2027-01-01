@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { SiteInfo } from '../../core/services/site-info';
 import { Logo } from '../../shared/brand/logo';
+import { PhoneLinkPipe } from '../../shared/ui/phone-link.pipe';
 
 @Component({
   selector: 'app-maintenance',
-  imports: [Logo],
+  imports: [Logo, PhoneLinkPipe],
   template: `
     <main class="conteneur flex min-h-dvh flex-col justify-between gap-16 bg-noir py-12 text-white">
       <app-logo />
@@ -14,7 +15,7 @@ import { Logo } from '../../shared/brand/logo';
       </div>
       <p>
         @if (info.site().phone; as phone) {
-          Une urgence ? Appelez le <a class="lien" [href]="'tel:' + phone">{{ phone }}</a>.
+          Une urgence ? Appelez le <a class="lien" [href]="phone | phoneLink">{{ phone }}</a>.
         }
       </p>
     </main>

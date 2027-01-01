@@ -8,8 +8,8 @@ import { Site } from '../models/site.model';
 const FALLBACK: Site = {
   siteName: 'STRATECH',
   tagline: 'Rooted in connectivity',
-  phone: '',
-  email: '',
+  phone: '+221 76 284 72 45',
+  email: 'contact@stratech.com',
   address: '',
   openingHours: '',
   accentColor: '#DB9A55',

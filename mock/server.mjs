@@ -60,7 +60,7 @@ const pages = [
 }));
 
 let settings = {
-  siteName: 'STRATECH', tagline: 'Rooted in connectivity', phone: '', email: '', address: '', openingHours: '',
+  siteName: 'STRATECH', tagline: 'Rooted in connectivity', phone: '+221 76 284 72 45', email: 'contact@stratech.com', address: '', openingHours: '',
   accentColor: '#DB9A55', secondaryColor: '#2C4C5D', quoteEmail: '', quoteAcknowledgement: true, showPrices: false,
   seoTitle: 'STRATECH : réseaux, logiciels et équipements',
   seoDescription: 'STRATECH conçoit, installe et maintient les systèmes qui relient votre entreprise.', maintenance: false,

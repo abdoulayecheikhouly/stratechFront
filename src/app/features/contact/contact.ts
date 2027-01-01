@@ -1,12 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { SiteInfo } from '../../core/services/site-info';
 import { Roots } from '../../shared/brand/roots';
+import { PhoneLinkPipe } from '../../shared/ui/phone-link.pipe';
 import { QuoteForm } from '../../shared/ui/quote-form';
 import { QuoteSent } from '../../shared/ui/quote-sent';
 
 @Component({
   selector: 'app-contact',
-  imports: [QuoteForm, QuoteSent, Roots],
+  imports: [QuoteForm, QuoteSent, Roots, PhoneLinkPipe],
   template: `
     <div class="grid lg:grid-cols-[minmax(0,42%)_1fr]">
       <div class="relative overflow-hidden bg-noir px-5 py-16 text-white sm:px-8 lg:px-20 lg:py-24">
@@ -16,7 +17,7 @@ import { QuoteSent } from '../../shared/ui/quote-sent';
           <p class="mt-5 max-w-sm text-gris-nuit">Un besoin précis ou une première question ? Écrivez-nous, nous reviendrons vers vous.</p>
           <dl class="mt-10 space-y-5">
             @if (site().phone; as phone) {
-              <div><dt class="font-semibold">Téléphone</dt><dd><a class="text-gris-nuit underline-offset-4 hover:underline" [href]="'tel:' + phone">{{ phone }}</a></dd></div>
+              <div><dt class="font-semibold">Téléphone</dt><dd><a class="text-gris-nuit underline-offset-4 hover:underline" [href]="phone | phoneLink">{{ phone }}</a></dd></div>
             }
             @if (site().email; as email) {
               <div><dt class="font-semibold">E-mail</dt><dd><a class="text-gris-nuit underline-offset-4 hover:underline" [href]="'mailto:' + email">{{ email }}</a></dd></div>
