@@ -12,6 +12,7 @@ const PATHS = {
   moins: 'M5 12h14',
   menu: 'M4 7h16M4 12h16M4 17h16',
   fermer: 'M6 6l12 12M18 6L6 18',
+  installer: 'M12 3v12M7 10l5 5 5-5M4 20h16',
   panier: 'M6 2h8l5 5v15H6zM14 2v5h5M12.5 11v7M9 14.5h7',
 } as const;
 

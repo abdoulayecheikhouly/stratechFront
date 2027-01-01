@@ -29,10 +29,10 @@ const PLACEMENTS: Record<PagePlacement, string> = { MENU: 'Menu', FOOTER: 'Pied 
         <tbody>
           @for (page of list(); track page.id) {
             <tr [class.bg-gris-clair]="editing() && page.id === selected()?.id">
-              <td class="font-semibold">{{ page.title }}</td>
-              <td>{{ path(page) }}</td>
-              <td>{{ placements[page.placement] }}</td>
-              <td><app-badge [tone]="page.status === 'PUBLISHED' ? 'acier' : 'gris'">{{ page.status === 'PUBLISHED' ? 'Publiée' : 'Brouillon' }}</app-badge></td>
+              <td data-label="Page" class="titre font-semibold">{{ page.title }}</td>
+              <td data-label="Adresse">{{ path(page) }}</td>
+              <td data-label="Emplacement">{{ placements[page.placement] }}</td>
+              <td data-label="Statut"><app-badge [tone]="page.status === 'PUBLISHED' ? 'acier' : 'gris'">{{ page.status === 'PUBLISHED' ? 'Publiée' : 'Brouillon' }}</app-badge></td>
               <td class="text-right"><button type="button" class="lien" [attr.aria-label]="'Modifier ' + page.title" (click)="edit(page)">Modifier</button></td>
             </tr>
           }

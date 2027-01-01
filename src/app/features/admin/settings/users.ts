@@ -28,10 +28,10 @@ const RIGHTS: Record<Role, string> = { ADMIN: 'Tout le site', EDITOR: 'Produits,
           <tbody>
             @for (user of list(); track user.id) {
               <tr>
-                <td><span class="font-semibold">{{ user.fullName }}</span><br /><span class="text-gris">{{ user.email }}</span></td>
-                <td>{{ roles[user.role] }}</td>
-                <td>{{ rights[user.role] }}</td>
-                <td><app-badge [tone]="user.enabled ? 'acier' : 'gris'">{{ user.enabled ? 'Actif' : 'Désactivé' }}</app-badge></td>
+                <td data-label="Utilisateur" class="titre"><div><span class="font-semibold">{{ user.fullName }}</span><br /><span class="text-gris">{{ user.email }}</span></div></td>
+                <td data-label="Rôle">{{ roles[user.role] }}</td>
+                <td data-label="Droits">{{ rights[user.role] }}</td>
+                <td data-label="Accès"><app-badge [tone]="user.enabled ? 'acier' : 'gris'">{{ user.enabled ? 'Actif' : 'Désactivé' }}</app-badge></td>
                 <td class="text-right"><button type="button" class="lien" [attr.aria-label]="'Modifier ' + user.fullName" (click)="edit(user)">Modifier</button></td>
               </tr>
             }

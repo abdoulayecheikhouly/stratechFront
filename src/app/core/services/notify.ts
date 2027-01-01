@@ -11,9 +11,14 @@ export class Notify {
     this.snackBar.open(message, undefined, { duration: 4000 });
   }
 
+  /** Message à garder sous les yeux, fermé par la personne. */
+  stay(message: string): void {
+    this.snackBar.open(message, 'Fermer');
+  }
+
   /** Renvoie true si la personne a choisi l'action proposée. */
-  async offer(message: string, action: string): Promise<boolean> {
-    const result = await firstValueFrom(this.snackBar.open(message, action, { duration: 7000 }).afterDismissed());
+  async offer(message: string, action: string, duration = 7000): Promise<boolean> {
+    const result = await firstValueFrom(this.snackBar.open(message, action, { duration }).afterDismissed());
     return result.dismissedByAction;
   }
 

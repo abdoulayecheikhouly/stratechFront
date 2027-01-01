@@ -29,10 +29,10 @@ import { LoadError } from '../../../shared/ui/load-error';
           <tbody>
             @for (category of list(); track category.id) {
               <tr [class.bg-gris-clair]="category.id === selected()?.id">
-                <td>{{ category.position }}</td>
-                <td class="font-semibold">{{ category.name }}</td>
-                <td>{{ category.productCount }}</td>
-                <td><app-badge [tone]="category.published ? 'acier' : 'gris'">{{ category.published ? 'Publiée' : 'Masquée' }}</app-badge></td>
+                <td data-label="Ordre">{{ category.position }}</td>
+                <td data-label="Catégorie" class="titre font-semibold">{{ category.name }}</td>
+                <td data-label="Produits">{{ category.productCount }}</td>
+                <td data-label="Statut"><app-badge [tone]="category.published ? 'acier' : 'gris'">{{ category.published ? 'Publiée' : 'Masquée' }}</app-badge></td>
                 <td class="text-right"><button type="button" class="lien" [attr.aria-label]="'Modifier ' + category.name" (click)="edit(category)">Modifier</button></td>
               </tr>
             }

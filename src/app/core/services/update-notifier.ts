@@ -15,8 +15,15 @@ export class UpdateNotifier {
       return;
     }
     this.updates.versionUpdates.subscribe(async (event) => {
-      if (event.type === 'VERSION_READY' && (await this.notify.offer('Une nouvelle version est prête.', 'Recharger'))) {
+      if (event.type === 'VERSION_READY' && (await this.notify.offer('Une nouvelle version est prête.', 'Recharger', 0))) {
         this.document.location.reload();
+      }
+    });
+    this.updates.unrecoverable.subscribe(() => this.document.location.reload());
+    // Une application installée reste souvent ouverte des jours : on vérifie à chaque retour dessus.
+    this.document.addEventListener('visibilitychange', () => {
+      if (this.document.visibilityState === 'visible') {
+        this.updates.checkForUpdate().catch(() => undefined);
       }
     });
   }

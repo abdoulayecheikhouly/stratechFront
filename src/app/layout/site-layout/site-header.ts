@@ -5,10 +5,11 @@ import { filter } from 'rxjs';
 import { SiteInfo } from '../../core/services/site-info';
 import { Logo } from '../../shared/brand/logo';
 import { Icon } from '../../shared/ui/icon';
+import { InstallButton } from '../../shared/ui/install-button';
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, RouterLinkActive, Logo, Icon],
+  imports: [RouterLink, RouterLinkActive, Logo, Icon, InstallButton],
   host: { class: 'sticky top-0 z-40 block bg-noir text-white', '(keydown.escape)': 'open.set(false)' },
   template: `
     <div class="conteneur sur-noir flex h-20 items-center gap-6 lg:h-24">
@@ -43,11 +44,12 @@ import { Icon } from '../../shared/ui/icon';
     </div>
 
     @if (open()) {
-      <nav id="menu-mobile" aria-label="Navigation principale" class="conteneur sur-noir absolute inset-x-0 top-full flex h-[calc(100dvh-5rem)] flex-col bg-noir pt-4 pb-10 lg:hidden">
+      <nav id="menu-mobile" aria-label="Navigation principale" data-lenis-prevent class="conteneur sur-noir absolute inset-x-0 top-full flex h-[calc(100dvh-5rem)] flex-col overflow-y-auto overscroll-contain bg-noir pt-4 pb-10 lg:hidden">
         @for (link of links(); track link.path) {
           <a class="border-b border-trait-nuit py-5 font-display text-2xl font-semibold" [routerLink]="link.path" routerLinkActive="text-cuivre" [routerLinkActiveOptions]="{ exact: link.path === '/' }">{{ link.title }}</a>
         }
         <a routerLink="/contact" class="bouton bouton-cuivre mt-8">Nous contacter</a>
+        <app-install-button class="mt-4 block" />
       </nav>
     }
   `,

@@ -27,11 +27,11 @@
             <tbody>
               @for (quote of found.content; track quote.id) {
                 <tr [class.bg-gris-clair]="quote.id === selected()?.id">
-                  <td><button type="button" class="lien whitespace-nowrap" [attr.aria-pressed]="quote.id === selected()?.id" (click)="selected.set(quote)">{{ quote.number }}</button></td>
-                  <td>{{ quote.company || quote.customerName }}</td>
-                  <td>{{ summary(quote) }}</td>
-                  <td class="whitespace-nowrap">{{ quote.createdAt | date: 'd MMM y' }}</td>
-                  <td><app-quote-status-badge [status]="quote.status" /></td>
+                  <td data-label="Numéro" class="titre"><button type="button" class="lien whitespace-nowrap" [attr.aria-pressed]="quote.id === selected()?.id" (click)="selected.set(quote)">{{ quote.number }}</button></td>
+                  <td data-label="Client">{{ quote.company || quote.customerName }}</td>
+                  <td data-label="Besoin">{{ summary(quote) }}</td>
+                  <td data-label="Reçue le" class="whitespace-nowrap">{{ quote.createdAt | date: 'd MMM y' }}</td>
+                  <td data-label="Statut"><app-quote-status-badge [status]="quote.status" /></td>
                 </tr>
               }
             </tbody>

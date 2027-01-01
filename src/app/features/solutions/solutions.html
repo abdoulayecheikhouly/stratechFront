@@ -17,7 +17,7 @@
   @for (group of groups; track group.id) {
     <section [id]="group.id" class="grid lg:grid-cols-[minmax(0,36%)_1fr]">
       <div class="relative min-h-64 overflow-hidden px-5 py-14 sm:px-8 lg:py-18 lg:pl-20" [class]="group.tone">
-        <app-roots grow="scroll" class="absolute top-[32%] -right-16 h-[36rem] opacity-80 lg:right-[-7rem]" [class]="group.rootsTone" />
+        <app-roots grow="scroll" class="absolute top-[32%] -right-16 h-[36rem] opacity-30 sm:opacity-80 lg:right-[-7rem]" [class]="group.rootsTone" />
         <h2 class="relative text-titre">{{ group.title }}</h2>
         <p class="relative mt-4 max-w-64">{{ group.text }}</p>
       </div>

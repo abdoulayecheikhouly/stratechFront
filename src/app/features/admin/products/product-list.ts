@@ -56,8 +56,8 @@ import { productTone } from '../../../shared/ui/product-card';
               <tbody>
                 @for (product of found.content; track product.id) {
                   <tr>
-                    <td>
-                      <a class="flex min-w-56 items-center gap-3 font-semibold hover:underline" [routerLink]="[product.id]">
+                    <td data-label="Produit" class="titre">
+                      <a class="flex items-center gap-3 sm:min-w-56 font-semibold hover:underline" [routerLink]="[product.id]">
                         <span class="grid size-11 shrink-0 place-items-center overflow-hidden rounded" [class]="tone(product.id)">
                           @if (product.image; as image) {
                             <img [src]="image" alt="" class="size-full object-cover" />
@@ -68,9 +68,9 @@ import { productTone } from '../../../shared/ui/product-card';
                         {{ product.name }}
                       </a>
                     </td>
-                    <td>{{ product.categoryName }}</td>
-                    <td><app-badge [tone]="product.availability === 'IN_STOCK' ? 'acier' : 'cuivre'">{{ availability[product.availability] }}</app-badge></td>
-                    <td><app-badge [tone]="product.status === 'PUBLISHED' ? 'acier' : 'gris'">{{ product.status === 'PUBLISHED' ? 'Publié' : 'Brouillon' }}</app-badge></td>
+                    <td data-label="Catégorie">{{ product.categoryName }}</td>
+                    <td data-label="Disponibilité"><app-badge [tone]="product.availability === 'IN_STOCK' ? 'acier' : 'cuivre'">{{ availability[product.availability] }}</app-badge></td>
+                    <td data-label="Statut"><app-badge [tone]="product.status === 'PUBLISHED' ? 'acier' : 'gris'">{{ product.status === 'PUBLISHED' ? 'Publié' : 'Brouillon' }}</app-badge></td>
                     <td class="text-right whitespace-nowrap">
                       <a class="lien mr-4" [routerLink]="[product.id]" [attr.aria-label]="'Modifier ' + product.name">Modifier</a>
                       <button type="button" class="lien text-erreur" [attr.aria-label]="'Supprimer ' + product.name" (click)="remove(product)">Supprimer</button>

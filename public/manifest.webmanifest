@@ -14,6 +14,11 @@
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
+  "screenshots": [
+    { "src": "captures/telephone-accueil.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Accueil" },
+    { "src": "captures/telephone-produits.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Nos produits" },
+    { "src": "captures/ordinateur-accueil.jpg", "sizes": "1440x900", "type": "image/jpeg", "form_factor": "wide", "label": "Accueil" }
+  ],
   "shortcuts": [
     { "name": "Nos produits", "url": "/produits" },
     { "name": "Ma demande de devis", "url": "/devis" }

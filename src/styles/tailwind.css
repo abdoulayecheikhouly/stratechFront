@@ -63,7 +63,7 @@
   }
 
   .bouton {
-    @apply inline-flex min-h-13 items-center justify-center gap-2 rounded px-7 py-3 font-semibold transition-colors disabled:opacity-60;
+    @apply inline-flex min-h-13 items-center justify-center gap-2 rounded px-7 py-3 text-center font-semibold transition-colors disabled:opacity-60;
   }
 
   .bouton-cuivre {
@@ -112,7 +112,7 @@
   }
 
   .segments span {
-    @apply flex min-h-11 cursor-pointer items-center rounded-[3px] px-5 font-semibold text-gris transition-colors hover:text-noir;
+    @apply flex min-h-11 cursor-pointer items-center rounded-[3px] px-4 sm:px-5 font-semibold text-gris transition-colors hover:text-noir;
   }
 
   .segments input:checked + span {
@@ -133,7 +133,7 @@
   }
 
   .panneau {
-    @apply rounded border border-trait bg-white p-6;
+    @apply min-w-0 rounded border border-trait bg-white p-5 sm:p-6;
   }
 
   .tableau {
@@ -146,6 +146,44 @@
 
   .tableau td {
     @apply border-t border-trait px-3 py-3;
+  }
+
+  /* Sur téléphone, chaque ligne devient une fiche : rien n'est coupé, rien ne défile de côté. */
+  @media (width < 40rem) {
+    .tableau,
+    .tableau tbody {
+      @apply block;
+    }
+
+    .tableau thead {
+      @apply sr-only;
+    }
+
+    .tableau tr {
+      @apply flex flex-col border-t border-trait px-2 py-3;
+    }
+
+    .tableau td {
+      @apply flex items-center justify-between gap-5 border-0 p-0 py-1.5 text-right whitespace-normal;
+    }
+
+    .tableau td::before {
+      content: attr(data-label);
+      @apply shrink-0 text-left font-normal text-gris;
+    }
+
+    .tableau td.titre {
+      @apply -order-1 text-left text-base;
+    }
+
+    .tableau td.titre::before,
+    .tableau td:not([data-label])::before {
+      content: none;
+    }
+
+    .tableau td .lien {
+      @apply inline-flex min-h-11 items-center;
+    }
   }
 }
 

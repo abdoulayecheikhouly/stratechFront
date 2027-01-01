@@ -53,10 +53,10 @@ interface Counts {
                 <tbody>
                   @for (quote of recent(); track quote.id) {
                     <tr>
-                      <td class="font-semibold"><a class="hover:underline" routerLink="/admin/devis" [queryParams]="{ q: quote.number }">{{ quote.company || quote.customerName }}</a></td>
-                      <td>{{ summary(quote) }}</td>
-                      <td class="whitespace-nowrap">{{ quote.createdAt | date: 'd MMM, HH:mm' }}</td>
-                      <td><app-quote-status-badge [status]="quote.status" /></td>
+                      <td data-label="Client" class="titre font-semibold"><a class="hover:underline" routerLink="/admin/devis" [queryParams]="{ q: quote.number }">{{ quote.company || quote.customerName }}</a></td>
+                      <td data-label="Besoin">{{ summary(quote) }}</td>
+                      <td data-label="Reçue le" class="whitespace-nowrap">{{ quote.createdAt | date: 'd MMM, HH:mm' }}</td>
+                      <td data-label="Statut"><app-quote-status-badge [status]="quote.status" /></td>
                     </tr>
                   }
                 </tbody>
