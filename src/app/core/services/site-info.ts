@@ -9,7 +9,7 @@ const FALLBACK: Site = {
   siteName: 'STRATECH',
   tagline: 'Rooted in connectivity',
   phone: '+221 76 284 72 45',
-  email: 'contact@stratech.com',
+  email: 'contact@stratech.sn',
   address: '',
   openingHours: '',
   accentColor: '#DB9A55',
