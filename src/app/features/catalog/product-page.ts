@@ -8,18 +8,17 @@ import { AVAILABILITY_LABELS, ProductDetail } from '../../core/models/catalog.mo
 import { Notify } from '../../core/services/notify';
 import { QuoteCart } from '../../core/services/quote-cart';
 import { SiteTitleStrategy } from '../../core/services/site-title-strategy';
-import { ProductIcon } from '../../shared/brand/product-icon';
-import { Spotlight } from '../../shared/motion/spotlight.directive';
 import { Badge } from '../../shared/ui/badge';
 import { ContactBand } from '../../shared/ui/contact-band';
 import { PricePipe } from '../../shared/ui/price.pipe';
 import { ProductCard, productTone } from '../../shared/ui/product-card';
+import { ProductViewer } from '../../shared/ui/product-viewer';
 import { QuantityInput } from '../../shared/ui/quantity-input';
 import { TitleStrategy } from '@angular/router';
 
 @Component({
   selector: 'app-product-page',
-  imports: [WhatsAppPipe, RouterLink, ProductIcon, Spotlight, Badge, PricePipe, ProductCard, QuantityInput, ContactBand],
+  imports: [WhatsAppPipe, RouterLink, ProductViewer, Badge, PricePipe, ProductCard, QuantityInput, ContactBand],
   templateUrl: './product-page.html',
 })
 export class ProductPage {
@@ -33,7 +32,6 @@ export class ProductPage {
   protected readonly resource = httpResource<ProductDetail>(() => `/api/v1/products/${encodeURIComponent(this.slug())}`);
   protected readonly product = computed(() => (this.resource.hasValue() ? this.resource.value() : undefined));
   protected readonly error = computed(() => (this.resource.error() ? problemMessage(this.resource.error()) : ''));
-  protected readonly photo = linkedSignal(() => this.product()?.images[0]);
   protected readonly quantity = linkedSignal({ source: this.slug, computation: () => 1 });
 
   protected readonly availability = AVAILABILITY_LABELS;

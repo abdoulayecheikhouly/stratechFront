@@ -9,26 +9,7 @@
     </nav>
 
     <div class="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-20">
-      <div>
-        <div appSpotlight class="relative grid aspect-[4/3] place-items-center overflow-hidden" [class]="tone(product.id)">
-          @if (photo(); as url) {
-            <img [src]="url" [alt]="product.name" class="size-full bg-white object-contain" />
-          } @else {
-            <app-product-icon [name]="product.icon" class="size-1/2" />
-          }
-        </div>
-        @if (product.images.length > 1) {
-          <ul class="mt-4 grid grid-cols-4 gap-4">
-            @for (url of product.images; track url; let index = $index) {
-              <li>
-                <button type="button" class="block aspect-[4/3] w-full overflow-hidden border-2" [class]="url === photo() ? 'border-acier' : 'border-transparent'" [attr.aria-pressed]="url === photo()" [attr.aria-label]="'Photo ' + (index + 1)" (click)="photo.set(url)">
-                  <img [src]="url" alt="" class="size-full bg-white object-contain" />
-                </button>
-              </li>
-            }
-          </ul>
-        }
-      </div>
+      <app-product-viewer [images]="product.images" [name]="product.name" [icon]="product.icon" [tone]="tone(product.id)" />
 
       <div>
         <h1 class="text-titre">{{ product.name }}</h1>

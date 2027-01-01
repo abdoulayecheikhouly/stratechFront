@@ -5,6 +5,7 @@ import { Notify } from '../../core/services/notify';
 import { QuoteCart } from '../../core/services/quote-cart';
 import { ProductIcon } from '../brand/product-icon';
 import { Spotlight } from '../motion/spotlight.directive';
+import { Tilt } from '../motion/tilt.directive';
 import { PricePipe } from './price.pipe';
 
 /** Fond alterné, calculé sur l'identifiant : un produit garde toujours la même couleur. */
@@ -13,16 +14,18 @@ export const productTone = (id: number): string =>
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, ProductIcon, Spotlight, PricePipe],
+  imports: [RouterLink, ProductIcon, Spotlight, Tilt, PricePipe],
   host: { class: 'block' },
   template: `
     <article class="flex h-full flex-col">
-      <a [routerLink]="['/produits', product().slug]" appSpotlight class="relative grid aspect-[7/5] place-items-center overflow-hidden" [class]="tone()" tabindex="-1" aria-hidden="true">
-        @if (product().image; as image) {
-          <img [src]="image" alt="" class="size-full bg-white object-contain" loading="lazy" />
-        } @else {
-          <app-product-icon [name]="product().icon" class="size-26" />
-        }
+      <a [routerLink]="['/produits', product().slug]" appTilt class="block" tabindex="-1" aria-hidden="true">
+        <div appSpotlight class="tilt-card relative grid aspect-[7/5] place-items-center overflow-hidden" [class]="product().image ? 'bg-gris-clair' : tone()">
+          @if (product().image; as image) {
+            <img [src]="image" alt="" class="tilt-zoom size-full object-contain mix-blend-multiply" loading="lazy" />
+          } @else {
+            <app-product-icon [name]="product().icon" class="tilt-front size-26" />
+          }
+        </div>
       </a>
       <p class="mt-4 text-sm text-gris">{{ product().categoryName }}</p>
       <h3 class="mt-1 text-lg leading-snug">

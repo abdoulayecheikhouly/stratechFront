@@ -183,9 +183,27 @@
   transition: translate 0.25s ease-out;
 }
 
+.tilt-zoom {
+  --zoom: 1.7;
+  transform-origin: var(--point-x, 50%) var(--point-y, 50%);
+  transition: transform 0.35s ease-out;
+}
+
+.tilt-zoom-fort {
+  --zoom: 2.4;
+}
+
+.tilt-zoom.agrandie {
+  transform: scale(var(--zoom));
+}
+
 @media (hover: hover) {
   .tilt:hover .tilt-card {
     box-shadow: 0 1.5rem 2.5rem -1rem rgb(5 6 6 / 0.45);
+  }
+
+  .tilt:hover .tilt-zoom {
+    transform: scale(var(--zoom));
   }
 }
 
@@ -194,6 +212,10 @@
   .tilt-front {
     transform: none;
     translate: none;
+  }
+
+  .tilt-zoom {
+    transition: none;
   }
 }
 
