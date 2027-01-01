@@ -3,7 +3,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+# Le serveur clone avec un umask strict : sans ce chmod, nginx refuse le manifeste et les icônes (403).
+RUN npm run build && chmod -R a+rX dist
 
 FROM nginx:1.29-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
